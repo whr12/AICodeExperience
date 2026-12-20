@@ -1,27 +1,19 @@
 # 个人编程经验
 
-仅在个人可信设备上使用。需要 Windows、Git、Python 3.11+ 和 PowerShell。
-将私有仓库克隆到独立目录，在仓库根目录执行以下命令。
+## 换电脑
 
-~~~powershell
-.\Scripts\Install.ps1
-~~~
+1. 安装 Codex，将整个经验目录复制到可信的本地固定位置。无需 Python、Git 或额外模块。
+2. 双击「安装.bat」，看到 Install OK 后重新打开 Codex 会话。
+3. 请 Codex 读取个人经验索引，核对当前机器的路径。
 
-重新打开 Codex 会话，确认加载 personal-learning 和 INDEX.md。安装目标为 CODEX_HOME，默认是用户目录下的 .codex。脚本合并全局指令，安装技能，并在 sandbox_workspace_write 中添加本仓库。实际授权受客户端策略限制。安装状态 personal-learning.json 只保存在本机。已有同名技能或全局覆盖指令时请先检查冲突。
+## 日常使用
 
-若 PowerShell 禁止运行脚本，可直接执行 python -X utf8 Scripts/manage.py Install。更新和卸载时将 Install 换成 Update 或 Uninstall。
+- 经验文档直接读取。同步模板后双击「更新.bat」。旧版 Python 安装也可直接更新。
+- 移动目录前双击「卸载.bat」，移动后重新安装。卸载保留经验库和其他个人设置。
+- 本机安装目标为 CODEX_HOME 或用户目录下的 .codex。personal-learning.json 保存管理区块和权限增量。请勿复制这些本机文件到仓库。
+- 已有同名技能、管理区块被手动修改或不支持的 TOML 结构可能导致操作中止。请先检查冲突并备份，避免覆盖个人设置。
+- 脚本使用 Windows PowerShell 5.1，仅对子进程指定 RemoteSigned。组织策略或下载文件标记可能阻止运行。脚本不联网、不执行 Git 操作。实际写入权限取决于 Codex 客户端策略。
 
-## 同步与更新
+## 验证
 
-经验文件直接从仓库读取。换电脑前检查 git status，提交经验变更并推送到自己的私有远端。另一台电脑在工作区干净时执行以下命令。
-
-~~~powershell
-git pull --ff-only
-.\Scripts\Update.ps1
-~~~
-
-模板改动请编辑 Codex 目录，避免直接编辑已安装的技能和管理区块。脚本不自动联网、提交或推送。
-
-## 卸载或迁移目录
-
-移动仓库前运行 .\Scripts\Uninstall.ps1。仅撤销安装器管理的内容，保留经验库。若手动改动导致冲突，请先备份并对照本地状态文件检查差异。移动后重新安装。
+在仓库根目录运行 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File Scripts/Test.ps1。测试使用临时配置目录，覆盖重复安装、更新、冲突保护及卸载恢复。
